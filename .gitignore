@@ -1,0 +1,12 @@
+/vendor
+/node_modules
+.env
+.env.backup
+/storage/*.key
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+database/*.sqlite
+database/*.sqlite-journal
+.phpunit.result.cache

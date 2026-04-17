@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICOBA Admin | Dashboard Overview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 900: '#14532d', 950: '#052e16' },
+                        darkglass: 'rgba(15, 23, 42, 0.65)',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 h-screen overflow-hidden flex selection:bg-brand-500 selection:text-white">
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-900/20 blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] rounded-full bg-indigo-900/20 blur-[100px]"></div>
+    </div>
+    <aside class="w-64 h-full bg-darkglass backdrop-blur-xl border-r border-slate-800/60 flex flex-col transition-all duration-300 relative z-20">
+        <div class="p-6 border-b border-slate-800/60 flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-brand-500/30">
+                <i class="fa-solid fa-leaf text-white text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">VICOBA</h1>
+                <p class="text-xs text-brand-500 font-medium tracking-wider uppercase">System</p>
+            </div>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+            <a href="dashboard.html" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-brand-500/10 text-brand-500 border border-brand-500/20 hover:bg-brand-500/20 transition-all duration-200">
+                <i class="fa-solid fa-gauge-high w-5 text-center"></i><span class="font-medium">Dashboard</span>
+            </a>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider pt-4 pb-2 px-4 shadow-sm">Operations</p>
+            <a href="loans.html" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all duration-200">
+                <i class="fa-solid fa-file-invoice-dollar w-5 text-center transition-transform group-hover:scale-110"></i><span class="font-medium">Loan Approvals</span><span class="ml-auto bg-rose-500/20 py-0.5 px-2 rounded-full text-xs font-bold text-rose-400 border border-rose-500/20">3</span>
+            </a>
+            <a href="shares.html" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all duration-200 group">
+                <i class="fa-solid fa-piggy-bank w-5 text-center transition-transform group-hover:scale-110"></i><span class="font-medium">Shares & Ledger</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-800/60">
+            <div class="flex items-center space-x-3 w-full p-2 bg-slate-900/50 rounded-xl border border-slate-700/50 backdrop-blur-md">
+                <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-10 h-10 rounded-full border-2 border-brand-500/50 object-cover">
+                <div class="flex-1 overflow-hidden">
+                    <p class="text-sm font-semibold text-white truncate">Chairperson CJ</p>
+                    <p class="text-xs text-slate-400 truncate text-emerald-400/80">Admin • Online</p>
+                </div>
+            </div>
+            <button class="w-full mt-3 py-2 text-sm text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+            </button>
+        </div>
+    </aside>
+    <main class="flex-1 flex flex-col relative h-full overflow-hidden z-10 w-full">
+        <header class="h-20 border-b border-white/5 bg-slate-950/40 backdrop-blur-xl flex items-center justify-between px-8 z-30">
+            <h2 class="text-2xl font-semibold text-white tracking-tight">Executive Dashboard</h2>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 text-sm"></i>
+                    <input type="text" placeholder="Search members, loans..." class="bg-slate-900/80 border border-slate-700/50 text-sm rounded-full pl-9 pr-4 py-2 text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/50 transition-all w-64 placeholder-slate-500">
+                </div>
+                <button class="w-10 h-10 rounded-full bg-slate-900/80 border border-slate-700/50 flex items-center justify-center text-slate-400 hover:text-white transition-all relative">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-brand-500 rounded-full animate-ping"></span><span class="absolute top-2 right-2 w-2 h-2 bg-brand-500 rounded-full"></span>
+                </button>
+            </div>
+        </header>
+        <div class="flex-1 overflow-y-auto p-8 relative">
+            <div class="space-y-6">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-brand-500/20 rounded-full blur-2xl"></div>
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <div>
+                                <p class="text-slate-400 text-sm font-medium mb-1">Total System Funds</p>
+                                <h3 class="text-3xl font-bold text-white tracking-tight">TZS 12,450,000</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400">
+                                <i class="fa-solid fa-vault text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-xs text-brand-400 relative z-10 mt-4 bg-brand-500/10 w-fit px-2 py-1 rounded-md">
+                            <i class="fa-solid fa-arrow-trend-up mr-1.5"></i><span>+12% this cycle</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 relative overflow-hidden group hover:border-indigo-500/30 transition-all duration-300">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-indigo-500/20 rounded-full blur-2xl"></div>
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <div>
+                                <p class="text-slate-400 text-sm font-medium mb-1">Active Loans</p>
+                                <h3 class="text-3xl font-bold text-white tracking-tight">TZS 5,200,000</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                <i class="fa-solid fa-hand-holding-dollar text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-xs text-indigo-400 relative z-10 mt-4 bg-indigo-500/10 w-fit px-2 py-1 rounded-md">
+                            <span>15 Members with Loans</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/40 backdrop-blur-md border border-rose-500/30 rounded-2xl p-6 relative overflow-hidden group shadow-[0_0_15px_rgba(244,63,94,0.1)]">
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <div>
+                                <p class="text-rose-400/80 text-sm font-medium mb-1 uppercase tracking-wider text-xs">Action Required</p>
+                                <h3 class="text-2xl font-bold text-white tracking-tight">3 Loans Pending</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 animate-pulse">
+                                <i class="fa-solid fa-signature"></i>
+                            </div>
+                        </div>
+                        <a href="loans.html" class="inline-block mt-2 text-sm font-medium text-white bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/50 rounded-lg px-4 py-2 transition-all w-full text-center">
+                            Review & Sign Now &rarr;
+                        </a>
+                    </div>
+
+                    <div class="bg-slate-900/40 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 relative overflow-hidden group hover:border-amber-500/30 transition-all duration-300">
+                        <div class="flex justify-between items-start mb-4 relative z-10">
+                            <div>
+                                <p class="text-slate-400 text-sm font-medium mb-1">Unpaid Fines Revenue</p>
+                                <h3 class="text-2xl font-bold text-white tracking-tight">TZS 150,000</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                                <i class="fa-solid fa-scale-unbalanced text-lg"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-xs text-amber-400 relative z-10 mt-5">
+                            <span>4 Outstanding Infractions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
